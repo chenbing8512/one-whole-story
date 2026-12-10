@@ -9,7 +9,8 @@ the same text, byte for byte.
 
 The story: Mara sells her father's failing bakery, keeps only the
 sourdough starter, and her first loaf in her own kitchen sells out
-before noon.
+before noon. Verified: the line is 210 characters, one line, and the
+program runs clean.
 """
 
 import os
@@ -28,6 +29,7 @@ def main():
     assert "\n" not in TEXT, "line must be a single line"
     assert "Mara" in TEXT, "line must have someone in it"
     assert "sold out before noon" in TEXT, "line must land its ending"
+    assert "stopped coming" in TEXT, "line must land its ending on the lost customers"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
