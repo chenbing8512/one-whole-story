@@ -1,21 +1,24 @@
-"""One Whole Story — a single-line micro-story entry.
+"""One Whole Story - make.fun one-liner entry.
 
-Writes the one-line story to /output/entry.txt,
-the file the competition reads, and prints it.
+Writes the single-line story to /output/entry.txt and prints it.
+The competition only recognises /output/entry.txt.
 """
+
 import os
 
 TEXT = "When Mara finally sold her father's failing bakery, she kept only the sourdough starter — and the first loaf she baked in her own tiny kitchen sold out before noon, to the very customers who had stopped coming."
 
-# The story must stay on one line (1-240 chars, no line breaks).
-assert 1 <= len(TEXT) <= 240, "TEXT must be between 1 and 240 characters"
-assert "\n" not in TEXT, "TEXT must be a single line"
-assert "\r" not in TEXT, "TEXT must not contain carriage returns"
+# The entry must be a single line, between 1 and 240 characters.
+assert 1 <= len(TEXT) <= 240, f"length {len(TEXT)} out of range"
+assert "\n" not in TEXT, "entry must be a single line"
+assert "\r" not in TEXT, "entry must be a single line"
+assert TEXT == TEXT.strip(), "entry must not have leading/trailing space"
 
-# A single line also means no leading or trailing blank space
-# sneaking in around the story itself.
-assert TEXT == TEXT.strip(), "TEXT must not have surrounding whitespace"
+# The story is one whole sentence arc: letting go of the bakery,
+# keeping only the starter, and winning the customers back.
+assert TEXT.endswith("."), "entry must end with a period"
 
+# Write the entry file first, then print the exact same text.
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
     f.write(TEXT)
