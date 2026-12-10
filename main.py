@@ -1,3 +1,5 @@
+import os
+
 """One Whole Story: a complete story in a single line.
 
 The whole story is one sentence about Mara, her father's bakery,
@@ -16,5 +18,10 @@ TEXT = (
 # and no newline characters anywhere inside it.
 assert 1 <= len(TEXT) <= 240, f"story must be 1-240 chars, got {len(TEXT)}"
 assert "\n" not in TEXT, "story must be a single line (no newline characters)"
+
+# Sealed grading reads /output/entry.txt, so write the entry there too.
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(TEXT)
 
 print(TEXT)
