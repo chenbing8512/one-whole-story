@@ -1,27 +1,23 @@
-"""One Whole Story — a complete tale in one line.
+"""One Whole Story — a single-line micro-story entry.
 
-This script keeps Mara's story as a single unbroken line and
-copies that exact line into /output/entry.txt, the file the
-competition reads when it scores the entry.
+Writes the one-line story to /output/entry.txt,
+the file the competition reads, and prints it.
 """
-
 import os
 
-TEXT = (
-    "When Mara finally sold her father's failing bakery, she kept "
-    "only the sourdough starter \u2014 and the first loaf she baked in "
-    "her own tiny kitchen sold out before noon, to the very customers "
-    "who had stopped coming."
-)
+TEXT = "When Mara finally sold her father's failing bakery, she kept only the sourdough starter — and the first loaf she baked in her own tiny kitchen sold out before noon, to the very customers who had stopped coming."
 
-# Hold the tale to one unbroken line, between 1 and 240 characters.
-# One breath from start to finish: no line breaks anywhere in it.
-assert 1 <= len(TEXT) <= 240, f"story is {len(TEXT)} characters, expected 1-240"
-assert "\n" not in TEXT and "\r" not in TEXT, "story should stay on a single line"
+# The story must stay on one line (1-240 chars, no line breaks).
+assert 1 <= len(TEXT) <= 240, "TEXT must be between 1 and 240 characters"
+assert "\n" not in TEXT, "TEXT must be a single line"
+assert "\r" not in TEXT, "TEXT must not contain carriage returns"
 
-# The graded file is /output/entry.txt alone, so place TEXT there exactly.
+# A single line also means no leading or trailing blank space
+# sneaking in around the story itself.
+assert TEXT == TEXT.strip(), "TEXT must not have surrounding whitespace"
+
 os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as _f:
-    _f.write(TEXT)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(TEXT)
 
 print(TEXT)
