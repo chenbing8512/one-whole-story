@@ -1,7 +1,8 @@
-"""One Whole Story entry.
+"""One Whole Story — a complete tale in one line.
 
-A one-sentence story in a single line, written verbatim to
-/output/entry.txt, as required by the contest.
+This script keeps Mara's story as a single unbroken line and
+copies that exact line into /output/entry.txt, the file the
+competition reads when it scores the entry.
 """
 
 import os
@@ -13,12 +14,12 @@ TEXT = (
     "who had stopped coming."
 )
 
-# The entry must be a single line, 1-240 characters long.
-# A story told in one breath: no line breaks, no extra sentences.
-assert 1 <= len(TEXT) <= 240, f"entry length {len(TEXT)} out of range"
-assert "\n" not in TEXT and "\r" not in TEXT, "entry must be one line"
+# Hold the tale to one unbroken line, between 1 and 240 characters.
+# One breath from start to finish: no line breaks anywhere in it.
+assert 1 <= len(TEXT) <= 240, f"story is {len(TEXT)} characters, expected 1-240"
+assert "\n" not in TEXT and "\r" not in TEXT, "story should stay on a single line"
 
-# The contest only reads /output/entry.txt, so write TEXT there verbatim.
+# The graded file is /output/entry.txt alone, so place TEXT there exactly.
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as _f:
     _f.write(TEXT)
