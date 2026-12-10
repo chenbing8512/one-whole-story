@@ -24,9 +24,9 @@ TEXT = (
 
 
 def main():
-    # Gate: one line, 1-240 characters.
+    # Gate: one line, 1-240 characters, no embedded newline.
     assert 1 <= len(TEXT) <= 240, "line must be 1-240 characters"
-    assert "\n" not in TEXT, "line must be a single line"
+    assert "\n" not in TEXT, "line must be a single line with no newline"
     assert "Mara" in TEXT, "line must have someone in it"
     assert "sold out before noon" in TEXT, "line must land its ending"
     assert "stopped coming" in TEXT, "line must land its ending on the lost customers"
